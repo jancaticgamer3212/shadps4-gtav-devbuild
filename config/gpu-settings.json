@@ -1,0 +1,15 @@
+{
+  "internal_screen_width": 1920,
+  "internal_screen_height": 1080,
+  "window_width": 1920,
+  "window_height": 1080,
+  "full_screen": true,
+  "full_screen_mode": "Windowed",
+  "fsr_enabled": false,
+  "rcas_enabled": false,
+  "present_mode": "Mailbox",
+  "vblank_frequency": 60,
+  "submit_draw_interval": 256,
+  "pipeline_cache_enabled": true,
+  "null_gpu": false
+}

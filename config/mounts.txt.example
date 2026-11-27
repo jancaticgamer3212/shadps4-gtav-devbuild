@@ -1,0 +1,5 @@
+# Persistent mounts for shadPS4, loaded when --mount is not passed.
+# Format: <source> -> <destination>
+# Replace the source path with where your copy of the dev build lives.
+
+X:/ -> /host/x:

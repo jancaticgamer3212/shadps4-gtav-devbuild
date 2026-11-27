@@ -1,0 +1,15 @@
+# Build output
+build/
+out/
+
+# Binaries are shipped as release assets, not in the tree
+*.exe
+*.dll
+*.pdb
+*.obj
+
+# Release artifacts
+*.zip
+
+# Local
+.release-notes.md
