@@ -39,7 +39,9 @@ Other GPUs/drivers may behave differently; the TDR issue below is driver/timeout
 | ![Loading story mode, 50%](screenshots/2026-11-27-loading-story-mode.jpg) | ![First in-world render](screenshots/2026-11-27-in-world.jpg) | ![Title screen via the Qt launcher](screenshots/2026-11-28-launcher-title-screen.png) |
 | Windowed run with the log console behind it: `sceNpParty*`, `sceSsl*` and `sceHttp*` stubs now return instead of spamming ERROR (problem 8). | First in-world render after fixes 1–4. Captured in a sub-1080p window, so the frame is bilinearly downscaled — see problem 4. | `shadPS4QtLauncher v420` running the patched binary installed through Version Manager. The **51 FPS** OSD here is the loading screen, not gameplay. |
 
-**Gameplay recording, 2026-11-28 (62 s, 1920x1080, 14 MB):** [watch the clip](https://github.com/jancaticgamer3212/shadps4-gtav-devbuild/raw/main/screenshots/2026-11-28-gameplay-clip.mp4) — on foot in Strawberry at ~16 FPS, blocky artifacts around 0:20, 30 FPS on the pause menu. Still below the 30+ FPS target, and soft because the window is below the guest's 1080p (problem 4).
+[![Frame from the gameplay clip: Strawberry street, 16 FPS on the OSD](screenshots/2026-11-28-clip-poster.jpg)](https://github.com/jancaticgamer3212/shadps4-gtav-devbuild/raw/main/screenshots/2026-11-28-gameplay-clip.mp4)
+
+**Gameplay recording, 2026-11-28 (62 s, 1920x1080, 14 MB):** [download the clip](https://github.com/jancaticgamer3212/shadps4-gtav-devbuild/raw/main/screenshots/2026-11-28-gameplay-clip.mp4) — on foot in Strawberry at ~16 FPS, blocky artifacts around 0:20, 30 FPS on the pause menu. Still below the 30+ FPS target, and soft because the window is below the guest's 1080p (problem 4).
 
 ---
 
