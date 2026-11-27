@@ -133,6 +133,12 @@ or run `build.bat` (it locates `clang-cl` from the VS Build Tools install).
 ```bat
 shadPS4.exe --game "<path>\game_orbis_release.elf"
 ```
+## Running (bankrelease)
+
+```bat
+shadPS4.exe --game "<path>\game_orbis_bankrelease.elf"
+```
+
 
 or put the mapping in `%APPDATA%\shadPS4\mounts.txt` and launch from the GUI:
 
