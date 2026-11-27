@@ -26,7 +26,7 @@ Prebuilt Windows x64 binary: see **Releases**.
 | GPU | NVIDIA Quadro P520 4 GB, driver 582.42, Vulkan 1.4.312 |
 | Emulator | shadPS4 v.0.21.0 + patches below, Release / clang-cl build |
 | Output | 1920x1080, FSR off (1:1 with the guest's native scanout) |
-| Result | boots to world, ~17–22 FPS, sessions of 50+ min without asserts |
+| Result | boots to world at 1080p, ~17–22 FPS; longest uninterrupted run ~23 min, then the TDR reset described below |
 
 Other GPUs/drivers may behave differently; the TDR issue below is driver/timeout dependent.
 
@@ -56,13 +56,13 @@ Other GPUs/drivers may behave differently; the TDR issue below is driver/timeout
 Status as of 2026-11-28.
 
 - [x] Boots past the splash into in-world (1920x1080, 1:1)
-- [x] Stable 50+ minute session while streaming/idle (no `CarvePhysArea`, no scheduler asserts)
 - [x] CPU-path `WriteData` flush (fix 1)
 - [x] Submit chunking + pending-op polling + batched download waits (fix 2)
-- [x] Fragmented physical-mapping crash (fix 3)
+- [x] Fragmented physical-mapping fix applied (no `CarvePhysArea` recurrence since; long-session soak still pending)
 - [x] Sharp 1080p output (fix 4)
 - [x] `mounts.txt` persistent mounts, `_setmaxstdio`, log-noise, `libScePerf` markers (fixes 6–9)
 - [x] Rebuilds cleanly from this patch on top of `v.0.21.0` (clang-cl + Ninja)
+- [ ] **~20+ minute session without interruption** — the 1080p run hit the TDR reset after a few minutes of play
 - [ ] **Driving session without `Device lost during submit`** — still reproducible; blocked on the Windows TDR timeout, see below
 - [ ] TdrDelay/TdrDdiDelay registry change applied and soak-tested (needs admin + reboot)
 - [ ] 30 FPS or better — single emulation thread is the bottleneck at ~17–22 FPS on the test machine
