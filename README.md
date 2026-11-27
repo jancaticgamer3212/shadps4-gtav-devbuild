@@ -75,6 +75,7 @@ Status as of 2026-11-28.
 - [x] Sharp 1080p output (fix 4)
 - [x] `mounts.txt` persistent mounts, `_setmaxstdio`, log-noise, `libScePerf` markers (fixes 6–9)
 - [x] Rebuilds cleanly from this patch on top of `v.0.21.0` (clang-cl + Ninja)
+- [x] Controller And Keyboard Support
 - [ ] **~20+ minute session without interruption** — the 1080p run hit the TDR reset after a few minutes of play
 - [ ] **Driving session without `Device lost during submit`** — still reproducible; blocked on the Windows TDR timeout, see below
 - [ ] TdrDelay/TdrDdiDelay registry change applied and soak-tested (needs admin + reboot)
