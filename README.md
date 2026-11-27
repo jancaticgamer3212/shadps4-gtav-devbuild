@@ -32,6 +32,17 @@ Other GPUs/drivers may behave differently; the TDR issue below is driver/timeout
 
 ---
 
+## Progress
+
+Story mode loading and the first in-world render on the patched build:
+
+| Story-mode load | In-world |
+|---|---|
+| ![Loading story mode, 50%](screenshots/2026-11-27-loading-story-mode.jpg) | ![First in-world render](screenshots/2026-11-27-in-world.jpg) |
+| Windowed run with the log console behind it: `sceNpParty*`, `sceSsl*` and `sceHttp*` stubs now return instead of spamming ERROR (problem 8). | First in-world render after fixes 1–4. Captured in a sub-1080p window, so the frame is bilinearly downscaled — see problem 4. |
+
+---
+
 ## Problems found, and the fixes in this patch set
 
 | # | Symptom | Root cause | Fix | Origin |
