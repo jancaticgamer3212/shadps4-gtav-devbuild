@@ -1,4 +1,4 @@
-# shadPS4 v0.21.0 — GTA V PS4 dev build fixes
+# shadPS4 v0.21.0 — GTA V PS4 dev build fixes (linux release in 2028 just use windows)
 
 Patches on top of [shadPS4](https://github.com/shadps4-emu/shadPS4) tag `v.0.21.0` (commit `11557f2`, "Until Mavethee Dawn") that get the **Grand Theft Auto V PS4 dev build from the 2014 asset leak** booting to in-world and playable.
 
