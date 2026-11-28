@@ -13,7 +13,7 @@ video-out: A8R8G8B8Srgb 1920x1080, pitch 1920, tiling 0
 
 **No game files, firmware, keys, assets or decryption tools are included or linked here.** This repository is emulator-side code only. You need your own copy of the dev build to use it.
 
-Prebuilt binaries: see **Releases** — Windows x64 (`shadPS4.exe`) and Linux x86-64 (`shadps4-linux-x64-*.tar.gz`, Ubuntu 24.04 / glibc 2.39 / libstdc++ 14.2).
+Prebuilt binaries: see **Releases** — Windows x64 (`shadPS4.exe`) and Linux x86-64 (`shadps4-linux-x64-*.tar.gz`, Ubuntu 24.04 / glibc 2.39 / libstdc++ 14.2). The **GUI bundle** release (`v0.21.0-gtav.1-gui`) packs the Windows exe together with `setup-mounts.cmd/.ps1`, `install-launcher.cmd/.ps1` and a README.
 
 ---
 
