@@ -1,4 +1,4 @@
-# shadPS4 v0.21.0 — GTA V PS4 dev build fixes (linux release in 2028 just use windows)
+# shadPS4 v0.21.0 — GTA V PS4 dev build fixes (Windows x64 + Linux x86-64)
 
 Patches on top of [shadPS4](https://github.com/shadps4-emu/shadPS4) tag `v.0.21.0` (commit `11557f2`, "Until Mavethee Dawn") that get the **Grand Theft Auto V PS4 dev build from the 2014 asset leak** booting to in-world and playable.
 
@@ -13,7 +13,7 @@ video-out: A8R8G8B8Srgb 1920x1080, pitch 1920, tiling 0
 
 **No game files, firmware, keys, assets or decryption tools are included or linked here.** This repository is emulator-side code only. You need your own copy of the dev build to use it.
 
-Prebuilt Windows x64 binary: see **Releases**.
+Prebuilt binaries: see **Releases** — Windows x64 (`shadPS4.exe`) and Linux x86-64 (`shadps4-linux-x64-*.tar.gz`, Ubuntu 24.04 / glibc 2.39 / libstdc++ 14.2).
 
 ---
 
@@ -127,6 +127,42 @@ cmake --build build
 ```
 
 or run `build.bat` (it locates `clang-cl` from the VS Build Tools install).
+
+## Building (Linux)
+
+Tested on Ubuntu 24.04 with clang 19, mold and GCC 14's libstdc++ (`std::ranges::to` needs 14.2). All third-party deps (SDL3, ffmpeg, glslang, protobuf, imgui, OpenAL, zlib-ng, libpng) are fetched and built by CMake; only libc, libstdc++, libudev and libuuid stay dynamic.
+
+```bash
+sudo apt install build-essential cmake ninja-build clang-19 lld-19 mold nasm \
+    pkg-config git wget unzip g++-14 libstdc++-14-dev \
+    libudev-dev libuuid1 uuid-dev libvulkan-dev \
+    libx11-dev libxext-dev libxrandr-dev libxfixes-dev libxrender-dev \
+    libxinerama-dev libxcursor-dev libxi-dev libxss-dev libxtst-dev \
+    libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev wayland-protocols \
+    libdrm-dev libdecor-0-dev libglfw3-dev libopenal-dev libasound2-dev libpulse-dev
+
+# git checkout with LF endings: upstream libpng's awk scripts break on CRLF
+cmake -G Ninja -B build -S . -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_C_COMPILER=clang-19 -DCMAKE_CXX_COMPILER=clang++-19 \
+      -DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=mold -DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=mold \
+      -DCMAKE_CXX_SCAN_FOR_MODULES=OFF
+cmake --build build --parallel $(nproc)
+```
+
+The build uses `-march=x86-64-v3`, so the binary needs an AVX2 CPU.
+
+## Running (Linux)
+
+The release tarball extracts to `shadps4-linux-x64/` containing `shadps4`, `run-gta5.sh`, `setup-mounts.sh` and a portable `user/` folder — config, logs and saves stay inside `user/`, nothing is written to `~/.local/share`.
+
+```bash
+./setup-mounts.sh /path/to/folder-containing-gta5   # writes user/mounts.txt
+./run-gta5.sh                                       # reads it back and launches
+```
+
+Run `./shadps4` with no arguments for the normal GUI. The mount destination is still always `/host/x:`; only the host side in `user/mounts.txt` changes per machine (same rule as Windows, no drive letters involved). These scripts are in `linux/` in this repo too.
+
+Headless validation done for this port (WSL2 + lavapipe, no GPU): mounts resolve, ELF loads, 318 shaders compile, three 1920x1080 VideoOut buffers register, ~41 s of playtime — then the game's own RAGE Hang Detect thread trips because software Vulkan runs at a few FPS. In-game rendering has to be judged on a real GPU.
 
 ## Running
 

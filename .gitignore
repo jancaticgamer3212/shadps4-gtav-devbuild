@@ -10,6 +10,7 @@ out/
 
 # Release artifacts
 *.zip
+*.tar.gz
 
 # Local
 .release-notes.md
