@@ -76,7 +76,7 @@ Status as of 2026-11-28.
 - [x] `mounts.txt` persistent mounts, `_setmaxstdio`, log-noise, `libScePerf` markers (fixes 6–9)
 - [x] Rebuilds cleanly from this patch on top of `v.0.21.0` (clang-cl + Ninja)
 - [x] Controller And Keyboard Support
-- [-] Linux support (coming soon)
+- [x] Linux x86-64 build — boots under lavapipe to shader compilation / 3×1080p VideoOut buffers; in-game check on a real GPU still pending
 - [ ] **~20+ minute session without interruption** — the 1080p run hit the TDR reset after a few minutes of play
 - [ ] **Driving session without `Device lost during submit`** — still reproducible; blocked on the Windows TDR timeout, see below
 - [ ] TdrDelay/TdrDdiDelay registry change applied and soak-tested (needs admin + reboot)
