@@ -146,6 +146,17 @@ or put the mapping in `%APPDATA%\shadPS4\mounts.txt` and launch from the GUI:
 X:/ -> /host/x:
 ```
 
+## Installing into the Qt launcher
+
+The Qt launcher only starts binaries registered under `%APPDATA%\shadPS4QtLauncher\versions`, so the release exe is not enough on its own. If you play through **shadPS4QtLauncher**:
+
+1. Install **v.0.21.0** once via the launcher's Version Manager.
+2. Put `shadPS4.exe` (from the release), `install-launcher.cmd` and `install-launcher.ps1` in one folder.
+3. Run `install-launcher.cmd`. It reads `versions.json`, backs the stock exe up as `shadPS4.exe.stock-backup`, and copies the patched exe over the v.0.21.0 path.
+4. Roll back to stock with `install-launcher.cmd -Restore`.
+
+Close the launcher first if the copy fails with a file-in-use error. Both scripts are also attached to this release.
+
 ## Recommended settings
 
 `%APPDATA%\shadPS4\config.json`, `GPU` section (fields used on the test machine):
