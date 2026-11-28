@@ -190,6 +190,8 @@ Run, with the folder that contains `gta5\build\dev_ng` (whatever its drive lette
 
 ```bat
 setup-mounts.cmd "D:\"
+
+Double-clicking `setup-mounts.cmd` asks for just the drive letter (e.g. `X` or `x`); passing a letter (`setup-mounts.cmd X`) or a folder works too.
 ```
 
 It validates the tree, writes `%APPDATA%\shadPS4\mounts.txt` as `<root>/ -> /host/x:` (backing up any existing file), and prints the launch command.

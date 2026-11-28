@@ -1,4 +1,8 @@
 @echo off
 setlocal
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0setup-mounts.ps1" %*
-if errorlevel 1 pause
+set "RC=%ERRORLEVEL%"
+if not "%~1"=="" exit /b %RC%
+echo.
+pause
+exit /b %RC%
