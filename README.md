@@ -158,6 +158,8 @@ setup-mounts.cmd "D:\"
 
 It validates the tree, writes `%APPDATA%\shadPS4\mounts.txt` as `<root>/ -> /host/x:` (backing up any existing file), and prints the launch command.
 
+The destination is always `/host/x:` — the drive letter in the game's paths is fixed inside the ELF. If you pass `--mount` by hand it must be `--mount "D:/" "/host/x:"`; `"/host/d:"` will not satisfy the game and the boot still dies at `audio_rel.rpf`.
+
 ## Installing into the Qt launcher
 
 The Qt launcher only starts binaries registered under `%APPDATA%\shadPS4QtLauncher\versions`, so the release exe is not enough on its own. If you play through **shadPS4QtLauncher**:
