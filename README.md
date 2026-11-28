@@ -146,6 +146,18 @@ or put the mapping in `%APPDATA%\shadPS4\mounts.txt` and launch from the GUI:
 X:/ -> /host/x:
 ```
 
+### On another PC
+
+The mount table is per machine. On a second laptop the ELF boots but every asset open under `/host/x:/...` fails — the first fatal one is `ps4\audio\audio_rel.rpf`, and the boot dies with `0xc0000005` (the "audio error"). That means the dev tree is there but not mapped, or the drive letter changed.
+
+Run, with the folder that contains `gta5\build\dev_ng` (whatever its drive letter is on that PC):
+
+```bat
+setup-mounts.cmd "D:\"
+```
+
+It validates the tree, writes `%APPDATA%\shadPS4\mounts.txt` as `<root>/ -> /host/x:` (backing up any existing file), and prints the launch command.
+
 ## Installing into the Qt launcher
 
 The Qt launcher only starts binaries registered under `%APPDATA%\shadPS4QtLauncher\versions`, so the release exe is not enough on its own. If you play through **shadPS4QtLauncher**:
