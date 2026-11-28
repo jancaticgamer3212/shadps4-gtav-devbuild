@@ -326,7 +326,7 @@ index ffb1314..aa7098b 100644
      LOG_INFO(Config, "Vulkan vkValidation: {}", EmulatorSettings.IsVkValidationEnabled());
      LOG_INFO(Config, "Vulkan vkValidationCore: {}", EmulatorSettings.IsVkValidationCoreEnabled());
 diff --git a/src/main.cpp b/src/main.cpp
-index 183496f..205a446 100644
+index 183496f..ac7242a 100644
 --- a/src/main.cpp
 +++ b/src/main.cpp
 @@ -1,7 +1,9 @@
@@ -355,7 +355,25 @@ index 183496f..205a446 100644
  #endif
  
  #if defined(__APPLE__) && defined(ARCH_X86_64)
-@@ -162,6 +166,42 @@ int main(int argc, char* argv[]) {
+@@ -112,14 +116,10 @@ int main(int argc, char* argv[]) {
+     app.allow_extras();
+ 
+     // ---- No-args behavior ----
++    // Starting the exe with no arguments (double-click) opens the built-in GUI
++    // instead of the "this is a CLI application" popup.
+     if (argc == 1) {
+-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "shadPS4",
+-                                 "This is a CLI application. Please use the '-b' flag for Big "
+-                                 "Picture mode, or QTLauncher for a standalone GUI:\n"
+-                                 "https://github.com/shadps4-emu/shadps4-qtlauncher/releases",
+-                                 nullptr);
+-        std::cout << app.help();
+-        return -1;
++        bigPicture = true;
+     }
+ 
+     try {
+@@ -162,6 +162,42 @@ int main(int argc, char* argv[]) {
      EmulatorSettings.Load();
      UserSettings.Load();
  

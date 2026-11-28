@@ -77,6 +77,7 @@ Status as of 2026-11-28.
 - [x] Rebuilds cleanly from this patch on top of `v.0.21.0` (clang-cl + Ninja)
 - [x] Controller And Keyboard Support
 - [x] Linux x86-64 build — boots under lavapipe to shader compilation / 3×1080p VideoOut buffers; in-game check on a real GPU still pending
+- [x] No-argument start opens the built-in Big Picture GUI (Windows + Linux); the dev build itself still launches via `run-gta5.cmd`/`-g`
 - [ ] **~20+ minute session without interruption** — the 1080p run hit the TDR reset after a few minutes of play
 - [ ] **Driving session without `Device lost during submit`** — still reproducible; blocked on the Windows TDR timeout, see below
 - [ ] TdrDelay/TdrDdiDelay registry change applied and soak-tested (needs admin + reboot)
@@ -169,6 +170,8 @@ Headless validation done for this port (WSL2 + lavapipe, no GPU): mounts resolve
 ```bat
 shadPS4.exe --game "<path>\game_orbis_release.elf"
 ```
+
+Starting `shadPS4.exe` with no arguments (double-click) opens the built-in Big Picture GUI (game list, Settings, Exit). That list only indexes proper PS4 folder dumps (needs `eboot.bin`/`param.sfo`), so the GTA V dev build does not appear in it — start the game with `run-gta5.cmd`, `-g`, or `--game`. `shadPS4.exe -b` forces the GUI, `shadPS4.exe --help` lists everything.
 ## Running (bankrelease)
 
 ```bat
